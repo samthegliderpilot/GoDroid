@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -221,7 +220,7 @@ fun ScoreScreen(state: ScoreViewState) {
         val widthsPx = if (constraints.hasBoundedWidth) ColumnFit.widths(natural, availablePx) else natural
         val widths = widthsPx.map { with(density) { it.toDp() } }
 
-        Column(modifier = Modifier.fillMaxWidth().padding(padding)) {
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = padding, vertical = 2.dp)) {
             GridRow(widths, headerRow)
             // The normal captures+move rows and a status message (e.g. "Calculating
             // territory status...", shown while Gtp.score() is still querying GnuGo)
@@ -231,7 +230,7 @@ fun ScoreScreen(state: ScoreViewState) {
             // "the rest of the screen" below this) and wipe the territory markers
             // Gtp.score() had just drawn onto it, right as the final score replaced
             // the "calculating" message.
-            Box(modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)) {
+            Box(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.alpha(if (state.messageText == null) 1f else 0f)) {
                     GridRow(widths, capturesRow)
                     GridRow(widths, moveRow)
@@ -240,7 +239,7 @@ fun ScoreScreen(state: ScoreViewState) {
                     OutlinedText(
                         text = state.messageText,
                         style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp)
                     )
                 }
             }
@@ -307,7 +306,7 @@ private fun sideHeaderCell(name: String, isWinning: Boolean, isActive: Boolean):
     return Cell.Text(
         text = if (isWinning) "$name ★" else if (isActive) "● $name" else name,
         style = MaterialTheme.typography.titleLarge,
-        fontWeight = if (isWinning) FontWeight.Bold else FontWeight.Normal,
+        fontWeight = if (isWinning) FontWeight.Bold else null,
         fill = when {
             isWinning -> colors.primary
             isActive -> colors.secondary
@@ -462,7 +461,10 @@ private fun fitStyleToWidth(
  * header itself. */
 @Composable
 private fun GridRow(widths: List<Dp>, row: GridRowSpec) {
-    Row(modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+    // Centered, not top-aligned: a cell holding a glyph from a fallback font (the
+    // winner's star, CJK text) is taller than its neighbours, and with rows this
+    // close that left the cells of one row visibly out of line.
+    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         GridCell(row.label, widths[0], Alignment.TopStart)
         GridCell(row.black, widths[1], Alignment.Center)
         GridCell(row.white, widths[2], Alignment.Center)

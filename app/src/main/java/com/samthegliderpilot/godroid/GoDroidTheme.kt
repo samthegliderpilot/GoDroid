@@ -4,10 +4,12 @@ import android.app.Dialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
@@ -67,7 +69,16 @@ fun GoDroidTheme(content: @Composable () -> Unit) {
  */
 @Composable
 fun GoHeaderTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = GoDarkColorScheme, content = content)
+    MaterialTheme(colorScheme = GoDarkColorScheme, typography = GoHeaderTypography, content = content)
+}
+
+// The panel is a compact table, and every pixel it takes comes off the board. So
+// every cell is the size of the row labels (titleMedium) - names and values
+// included, which Material would otherwise draw larger (titleLarge) - and the
+// rows sit close together.
+private val GoHeaderTypography = Typography().let {
+    val cell = it.titleMedium.copy(lineHeight = 18.sp)
+    it.copy(titleLarge = cell, titleMedium = cell)
 }
 
 /**

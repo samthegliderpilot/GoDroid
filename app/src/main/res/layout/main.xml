@@ -8,7 +8,9 @@ android:id="@+id/root_layout"
 		<ImageView
 			android:id="@+id/topArtImage"
 			android:layout_width="match_parent"
-			android:layout_height="150dp" 
+			android:layout_height="0dp"
+			android:layout_alignTop="@+id/scoreView"
+			android:layout_alignBottom="@+id/scoreView"
 			android:scaleType="centerCrop"
 			android:src="@drawable/painting"
 			android:contentDescription="@string/app_name"/>
