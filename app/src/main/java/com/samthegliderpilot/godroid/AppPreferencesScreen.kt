@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -39,6 +41,11 @@ interface ClockEnabledListener {
     fun onClockEnabledChanged(enabled: Boolean)
 }
 
+/** Java-callable, same reasoning as [EdgeTapPaddingModeListener]. */
+interface KeepScreenOnListener {
+    fun onKeepScreenOnChanged(keepOn: Boolean)
+}
+
 private fun labelFor(mode: EdgeTapPaddingMode): Int = when (mode) {
     EdgeTapPaddingMode.OFF -> R.string.edgeTapPaddingOff
     EdgeTapPaddingMode.ON -> R.string.edgeTapPaddingOn
@@ -53,8 +60,11 @@ fun AppPreferencesScreen(
     onShowCoordinatesSelected: (Boolean) -> Unit,
     clockEnabled: Boolean,
     onClockEnabledSelected: (Boolean) -> Unit,
+    keepScreenOn: Boolean,
+    onKeepScreenOnSelected: (Boolean) -> Unit,
 ) {
-    Column(modifier = Modifier.padding(16.dp)) {
+    // Scrolls because the settings no longer all fit in a landscape phone's dialog.
+    Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
         Text(
             text = stringResource(R.string.edgeTapPaddingLabel),
             style = MaterialTheme.typography.titleMedium
@@ -108,6 +118,24 @@ fun AppPreferencesScreen(
                 }
             }
         }
+        Spacer(modifier = Modifier.height(20.dp))
+        Text(
+            text = stringResource(R.string.keepScreenOnLabel),
+            style = MaterialTheme.typography.titleMedium
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        val keepScreenOnOptions = listOf(false, true)
+        SingleChoiceSegmentedButtonRow {
+            keepScreenOnOptions.forEachIndexed { index, keepOn ->
+                SegmentedButton(
+                    selected = keepOn == keepScreenOn,
+                    onClick = { onKeepScreenOnSelected(keepOn) },
+                    shape = SegmentedButtonDefaults.itemShape(index = index, count = keepScreenOnOptions.size)
+                ) {
+                    Text(stringResource(if (keepOn) R.string.keepScreenOnOn else R.string.keepScreenOnOff))
+                }
+            }
+        }
     }
 }
 
@@ -122,6 +150,7 @@ fun showAppPreferencesDialog(
     listener: EdgeTapPaddingModeListener,
     coordinatesListener: ShowCoordinatesListener,
     clockListener: ClockEnabledListener,
+    keepScreenOnListener: KeepScreenOnListener,
 ) {
     val composeView = ComposeView(activity).apply {
         setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
@@ -138,6 +167,9 @@ fun showAppPreferencesDialog(
                     val clockEnabled by settingsDataStore.clockEnabled.collectAsState(
                         initial = true
                     )
+                    val keepScreenOn by settingsDataStore.keepScreenOn.collectAsState(
+                        initial = false
+                    )
                     AppPreferencesScreen(
                         currentMode = currentMode,
                         onModeSelected = { mode ->
@@ -153,6 +185,11 @@ fun showAppPreferencesDialog(
                         onClockEnabledSelected = { enabled ->
                             scope.launch { settingsDataStore.setClockEnabled(enabled) }
                             clockListener.onClockEnabledChanged(enabled)
+                        },
+                        keepScreenOn = keepScreenOn,
+                        onKeepScreenOnSelected = { keepOn ->
+                            scope.launch { settingsDataStore.setKeepScreenOn(keepOn) }
+                            keepScreenOnListener.onKeepScreenOnChanged(keepOn)
                         },
                     )
                 }

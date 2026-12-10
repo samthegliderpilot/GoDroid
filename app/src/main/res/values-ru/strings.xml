@@ -92,6 +92,9 @@ GNU Go это искусственный интеллект (бот), котор
 	<string name="clockLabel">Игровые часы</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOff">Выкл</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOn">Вкл</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnLabel">Не выключать экран</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOff">Выкл</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOn">Вкл</string>  <!-- Translation Provided by Claude -->
 	<string name="menuDisplaySettingsLabel">Настройки экрана</string>  <!-- Translation Provided by Claude -->
 	<string name="newGameDialogStartButtonText">
 		<b>Новая игра</b>

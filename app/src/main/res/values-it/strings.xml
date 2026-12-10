@@ -93,6 +93,9 @@ GNU Go è un software libero che gioca a Go ad un livello da 8 a circa 12 kyu.
 	<string name="clockLabel">Orologio di gioco</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOff">Disattivato</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOn">Attivato</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnLabel">Mantieni lo schermo acceso</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOff">Disattivato</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOn">Attivato</string>  <!-- Translation Provided by Claude -->
 	<string name="menuDisplaySettingsLabel">Impostazioni schermo</string>  <!-- Translation Provided by Claude -->
 	<string name="newGameDialogStartButtonText"><b>Nuova Partita</b></string>
 	<string name="newGameDialogApplytButtonText"><b>Applica Cambiamenti</b></string>

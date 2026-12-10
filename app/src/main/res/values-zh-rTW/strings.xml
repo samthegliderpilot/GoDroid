@@ -79,6 +79,9 @@ GNU Go 是 壹個AI 引擎將展示6-8個難度級別。
     <string name="clockLabel">對局計時</string>  <!-- Translation Provided by Claude -->
     <string name="clockOff">關閉</string>  <!-- Translation Provided by Claude -->
     <string name="clockOn">開啟</string>  <!-- Translation Provided by Claude -->
+    <string name="keepScreenOnLabel">保持螢幕常亮</string>  <!-- Translation Provided by Claude -->
+    <string name="keepScreenOnOff">關閉</string>  <!-- Translation Provided by Claude -->
+    <string name="keepScreenOnOn">開啟</string>  <!-- Translation Provided by Claude -->
     <string name="menuDisplaySettingsLabel">顯示設定</string>  <!-- Translation Provided by Claude -->
     <string name="newGameDialogStartButtonText"><b>開始棋局</b></string>
     <string name="newGameDialogApplytButtonText"><b>應用設置</b></string>

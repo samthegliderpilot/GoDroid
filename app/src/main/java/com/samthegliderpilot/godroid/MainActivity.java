@@ -263,6 +263,7 @@ void onCreate ( // 0
 	_boardView = findViewById (R.id.boardView);
 	_boardView.setEdgeTapPaddingMode (_settingsDataStore.getEdgeTapPaddingModeBlocking ());
 	_boardView.setShowCoordinates (_settingsDataStore.getShowCoordinatesBlocking ());
+	applyKeepScreenOn (_settingsDataStore.getKeepScreenOnBlocking ());
 	//if (Build.VERSION.SDK_INT >= 34) {
 	//	EdgeToEdge.enable(this);
 	//}
@@ -1448,7 +1449,34 @@ void showDisplaySettingsDialog ()
 				_scoreViewState.setValue (ScoreScreenKt.withClockEnabled (
 					_scoreViewState.getValue (), pEnabled));
 			}
+		},
+		new KeepScreenOnListener ()
+		{
+			public
+			void onKeepScreenOnChanged (
+				final boolean pKeepOn
+				)
+			{
+				applyKeepScreenOn (pKeepOn);
+			}
 		});
+}
+
+// A window flag rather than a wake lock: it needs no permission, and only
+// applies while this app is the one on screen.
+private
+void applyKeepScreenOn (
+	final boolean pKeepOn
+	)
+{
+	if (pKeepOn)
+	{
+		getWindow ().addFlags (WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+	}
+	else
+	{
+		getWindow ().clearFlags (WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+	}
 }
 
 private

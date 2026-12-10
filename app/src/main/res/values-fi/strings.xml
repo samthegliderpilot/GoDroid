@@ -91,6 +91,9 @@ Sisältää käyttöliittymän GNU Go (versio 3.8) tekoälymoottoriin, joka on n
 	<string name="clockLabel">Peliajastin</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOff">Pois</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOn">Päällä</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnLabel">Pidä näyttö päällä</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOff">Pois</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOn">Päällä</string>  <!-- Translation Provided by Claude -->
 	<string name="menuDisplaySettingsLabel">Näyttöasetukset</string>  <!-- Translation Provided by Claude -->
 	<string name="newGameDialogStartButtonText"><b>Uusi peli</b></string>
 	<string name="newGameDialogApplytButtonText"><b>Toteuta muutokset</b></string>

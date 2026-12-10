@@ -79,6 +79,9 @@ GNU Go は、およそ8〜12級の強さで碁を打つAIです。
     <string name="clockLabel">対局時計</string>  <!-- Translation Provided by Claude -->
     <string name="clockOff">オフ</string>  <!-- Translation Provided by Claude -->
     <string name="clockOn">オン</string>  <!-- Translation Provided by Claude -->
+    <string name="keepScreenOnLabel">画面を常にオン</string>  <!-- Translation Provided by Claude -->
+    <string name="keepScreenOnOff">オフ</string>  <!-- Translation Provided by Claude -->
+    <string name="keepScreenOnOn">オン</string>  <!-- Translation Provided by Claude -->
     <string name="menuDisplaySettingsLabel">表示設定</string>
     <string name="newGameDialogStartButtonText"><b>新局開始</b></string>
     <string name="newGameDialogApplytButtonText"><b>変更を適用</b></string>

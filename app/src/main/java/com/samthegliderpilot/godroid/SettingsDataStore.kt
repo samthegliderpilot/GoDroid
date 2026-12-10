@@ -27,6 +27,7 @@ private val ALLOW_RESIGNATION_KEY = booleanPreferencesKey("allowResignation")
 private val EDGE_TAP_PADDING_KEY = stringPreferencesKey("edgeTapPaddingMode")
 private val SHOW_COORDINATES_KEY = booleanPreferencesKey("showCoordinates")
 private val CLOCK_ENABLED_KEY = booleanPreferencesKey("clockEnabled")
+private val KEEP_SCREEN_ON_KEY = booleanPreferencesKey("keepScreenOn")
 private val ENGINE_TYPE_KEY = stringPreferencesKey("engineType")
 private val PACHI_THINK_SECONDS_KEY = intPreferencesKey("pachiThinkSeconds")
 private val PACHI_RESIGN_THRESHOLD_KEY = floatPreferencesKey("pachiResignThreshold")
@@ -191,6 +192,19 @@ class SettingsDataStore(context: Context) {
      * same reasoning as [getEdgeTapPaddingModeBlocking]. */
     fun getClockEnabledBlocking(): Boolean = runBlocking {
         clockEnabled.first()
+    }
+
+    /** Off unless asked for: it costs battery, and overrides the phone's own
+     * screen timeout for as long as the app is in front. */
+    val keepScreenOn: Flow<Boolean> =
+        dataStore.data.map { it[KEEP_SCREEN_ON_KEY] ?: false }
+    suspend fun setKeepScreenOn(value: Boolean) =
+        dataStore.edit { it[KEEP_SCREEN_ON_KEY] = value }
+
+    /** One-time blocking read for `MainActivity.onCreate`'s synchronous startup flow -
+     * same reasoning as [getEdgeTapPaddingModeBlocking]. */
+    fun getKeepScreenOnBlocking(): Boolean = runBlocking {
+        keepScreenOn.first()
     }
 
     val engineType: Flow<EngineType> =

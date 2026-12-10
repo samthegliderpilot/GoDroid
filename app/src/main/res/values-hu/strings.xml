@@ -92,6 +92,9 @@ GNU go (v3.8) felhasználói felület. A GNU Go egy 8-12 kyu erejű AI motor.
 	<string name="clockLabel">Játékóra</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOff">Ki</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOn">Be</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnLabel">Képernyő ébren tartása</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOff">Ki</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOn">Be</string>  <!-- Translation Provided by Claude -->
 	<string name="menuDisplaySettingsLabel">Megjelenítési beállítások</string>  <!-- Translation Provided by Claude -->
 	<string name="newGameDialogStartButtonText"><b>Új játék</b></string>
 	<string name="newGameDialogApplytButtonText"><b>Módosítások alkalmazása</b></string>

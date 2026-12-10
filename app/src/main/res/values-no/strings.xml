@@ -91,6 +91,9 @@ GNU Go er en AI-motor som spiller Go på omtrent 8 til 12 kyu styrke.
 	<string name="clockLabel">Spillklokke</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOff">Av</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOn">På</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnLabel">Hold skjermen på</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOff">Av</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOn">På</string>  <!-- Translation Provided by Claude -->
 	<string name="menuDisplaySettingsLabel">Skjerminnstillinger</string>  <!-- Translation Provided by Claude -->
 	<string name="newGameDialogStartButtonText">
 		<b>Nytt Parti</b>

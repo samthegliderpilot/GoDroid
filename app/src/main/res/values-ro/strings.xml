@@ -93,6 +93,9 @@ GNU go este un motor de joc bazat pe algoritmi de inteligenţă artificială cu 
 	<string name="clockLabel">Ceas de joc</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOff">Dezactivat</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOn">Activat</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnLabel">Menține ecranul aprins</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOff">Dezactivat</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOn">Activat</string>  <!-- Translation Provided by Claude -->
 	<string name="menuDisplaySettingsLabel">Setări afișare</string>  <!-- Translation Provided by Claude -->
 	<string name="newGameDialogStartButtonText"><b>Joc Nou</b></string>
 	<string name="newGameDialogApplytButtonText"><b>Acceptă modificările</b></string>

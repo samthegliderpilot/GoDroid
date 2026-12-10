@@ -96,6 +96,9 @@ GNU Go ist ein Computer-Spieler mit einer Stärke von etwa 8 bis 12 Kyu.
 	<string name="clockLabel">Spieluhr</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOff">Aus</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOn">An</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnLabel">Bildschirm eingeschaltet lassen</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOff">Aus</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOn">An</string>  <!-- Translation Provided by Claude -->
 	<string name="menuDisplaySettingsLabel">Anzeigeeinstellungen</string>  <!-- Translation Provided by Claude -->
 	<string name="newGameDialogStartButtonText"><b>Neues Spiel</b></string>
 	<string name="newGameDialogApplytButtonText"><b>Übernehmen</b></string>

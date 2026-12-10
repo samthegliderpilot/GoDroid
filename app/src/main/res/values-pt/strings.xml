@@ -93,6 +93,9 @@ GNU Go é um programa de IA que joga Go entre os níveis 8 e 12 kyu de força.
 	<string name="clockLabel">Relógio do jogo</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOff">Desativado</string>  <!-- Translation Provided by Claude -->
 	<string name="clockOn">Ativado</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnLabel">Manter a tela ligada</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOff">Desativado</string>  <!-- Translation Provided by Claude -->
+	<string name="keepScreenOnOn">Ativado</string>  <!-- Translation Provided by Claude -->
 	<string name="menuDisplaySettingsLabel">Configurações de exibição</string>  <!-- Translation Provided by Claude -->
 	<string name="newGameDialogStartButtonText"><b>Novo Jogo</b></string>
 	<string name="newGameDialogApplytButtonText"><b>Aplicar Modificações</b></string>
