@@ -105,8 +105,8 @@ GNU Go er en AI-motor som spiller Go på omtrent 8 til 12 kyu styrke.
 	<string name="stonesWithCapturesFormat">%1$d (%2$d)</string>  <!-- Translation Provided by Claude -->
 	<string name="noUndoHintText">Angre er ikke mulig</string>
 	<string name="noRedoHintText">Gjenta er ikke mulig</string>
-	<string name="undoHintText">Skli til venste for å angre</string>
-	<string name="redoHintText">Skli til høyre for å gjenta</string>
+	<string name="undoHintText">Tips: sveip til venstre på poengpanelet for å angre</string>
+	<string name="redoHintText">Tips: sveip til høyre på poengpanelet for å gjenta</string>
 	<!-- passedDialogMessageText: '%s %s.' eg. 'Black passes.'-->
 	<string name="passedDialogMessageText" formatted="false">%s %s.</string>
 	<string name="waitProgressLastMoveMessage">
@@ -124,6 +124,7 @@ GNU Go er en AI-motor som spiller Go på omtrent 8 til 12 kyu styrke.
 http://gobase.org/studying/rules/?id=11&ln=no
 		]]></string>
 	<string name="gnuGoHomepageText">GNU Go Hjemmeside</string>
+	<string name="pachiHomepageText">Pachi Hjemmeside</string>
 	<string name="translateHomepageText">Hjelp til å oversette denne appen</string> <!-- Translation Provided by Claude -->
 	<string name="newGameDialogHumanPlaysBlackListWievItem">
 		<b>Svart</b> (datamaskin hvit)

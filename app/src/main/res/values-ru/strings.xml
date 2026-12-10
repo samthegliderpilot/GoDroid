@@ -106,8 +106,8 @@ GNU Go это искусственный интеллект (бот), котор
 	<string name="stonesWithCapturesFormat">%1$d (%2$d)</string>  <!-- Translation Provided by Claude -->
 	<string name="noUndoHintText">Отмена невозможна</string>
 	<string name="noRedoHintText">Возврат невозможен</string>
-	<string name="undoHintText">Скользните влево для отмены хода</string>
-	<string name="redoHintText">Скользните вправо для возврата</string>
+	<string name="undoHintText">Совет: проведите влево по панели счёта, чтобы отменить ход</string>
+	<string name="redoHintText">Совет: проведите вправо по панели счёта, чтобы вернуть ход</string>
 	<!-- passedDialogMessageText: '%s %s.' eg. 'Black passes.'-->
 	<string name="passedDialogMessageText" formatted="false">%s %s.</string>
 	<string name="waitProgressLastMoveMessage">
@@ -125,6 +125,7 @@ GNU Go это искусственный интеллект (бот), котор
 		http://playgo.to/interactive/russian/
 	</string>
 	<string name="gnuGoHomepageText">Главная страница GNU Go</string>
+	<string name="pachiHomepageText">Главная страница Pachi</string>
 	<string name="translateHomepageText">Помогите перевести это приложение</string> <!-- Translation Provided by Claude -->
 	<string name="newGameDialogHumanPlaysBlackListWievItem">
 		<b>Черными</b> (компьютер белыми)

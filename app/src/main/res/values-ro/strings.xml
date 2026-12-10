@@ -103,8 +103,8 @@ GNU go este un motor de joc bazat pe algoritmi de inteligenţă artificială cu 
 	<string name="stonesWithCapturesFormat">%1$d (%2$d)</string>  <!-- Translation Provided by Claude -->
 	<string name="noUndoHintText">Nu este posibilă revenirea la poziţia anterioară</string>
 	<string name="noRedoHintText">Nu este posibilă refacerea poziţiei initiale</string>
-	<string name="undoHintText">Cu o mişcare spre stânga aici poţi reveni la poziţia anterioră</string>
-	<string name="redoHintText">Cu o mişcare spre dreapta aici poţi reface poziţia nouă</string>
+	<string name="undoHintText">Sfat: glisează spre stânga pe panoul de scor pentru a anula</string>
+	<string name="redoHintText">Sfat: glisează spre dreapta pe panoul de scor pentru a reface</string>
 	<!-- passedDialogMessageText: '%s %s.' eg. 'Black passes.'-->
 	<string name="passedDialogMessageText" formatted="false">%s %s.</string>
 	<string name="waitProgressLastMoveMessage">
@@ -122,6 +122,7 @@ GNU go este un motor de joc bazat pe algoritmi de inteligenţă artificială cu 
 		http://ro.wikipedia.org/wiki/Go_(joc)#Reguli
 	</string>
 	<string name="gnuGoHomepageText">Pagina de web a programului GNU Go</string>
+	<string name="pachiHomepageText">Pagina de web a programului Pachi</string>
 	<string name="translateHomepageText">Ajută la traducerea acestei aplicații</string> <!-- Translation Provided by Claude -->
 
 	<string name="newGameDialogHumanPlaysBlackListWievItem">

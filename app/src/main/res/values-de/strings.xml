@@ -106,8 +106,8 @@ GNU Go ist ein Computer-Spieler mit einer Stärke von etwa 8 bis 12 Kyu.
 	<string name="stonesWithCapturesFormat">%1$d (%2$d)</string>  <!-- Translation Provided by Claude -->
 	<string name="noUndoHintText">Rückgängig nicht möglich</string>
 	<string name="noRedoHintText">Wiederherstellen nicht möglich</string>
-	<string name="undoHintText">Rückgängig\nHier links wischen</string>
-	<string name="redoHintText">Wiederherstellen\nHier rechts wischen</string>
+	<string name="undoHintText">Tipp: Zum Rückgängigmachen auf der Punkteanzeige nach links wischen</string>
+	<string name="redoHintText">Tipp: Zum Wiederherstellen auf der Punkteanzeige nach rechts wischen</string>
 	<!-- passedDialogMessageText: '%s %s.' eg. 'Black passes.'-->
 	<string name="passedDialogMessageText" formatted="false">%s %s.</string>
 	<string name="waitProgressLastMoveMessage">
@@ -125,6 +125,7 @@ GNU Go ist ein Computer-Spieler mit einer Stärke von etwa 8 bis 12 Kyu.
 		http://de.wikipedia.org/wiki/Go_%28Spiel%29#Regeln_in_K.C3.BCrze
 	</string>
 	<string name="gnuGoHomepageText">GNU Go-Homepage</string>
+	<string name="pachiHomepageText">Pachi-Homepage</string>
 	<string name="translateHomepageText">Hilf mit, diese App zu übersetzen</string> <!-- Translation Provided by Claude -->
 
 	<string name="newGameDialogHumanPlaysBlackListWievItem">

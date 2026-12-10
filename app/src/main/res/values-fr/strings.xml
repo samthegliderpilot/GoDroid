@@ -18,13 +18,13 @@ Interface graphique pour Gnu Go (v3.8). GNU Go est une intelligence artificielle
 	<string name="territoryAndScoreLabelText">Score</string>  <!-- Translation Provided by Claude -->
 	<string name="timeLabelText">Temps</string>  <!-- Translation Provided by Claude -->
 	<string name="tapHintText">Tapoter la pierre pour valider.\nAppuie long pour zoomer.</string>
-	<string name="menuNewEditGameLabel">Nouveau/Modifier Partie</string> <!-- Translation Provided by ChatGPT -->
+	<string name="menuNewEditGameLabel">Nouvelle partie / Modifier</string> <!-- Translation Provided by ChatGPT -->
 	<string name="menuNewGameShortcut">N</string>
 	<string name="menuPassLabel">Passer</string>
 	<string name="menuPassShortcut">P</string>
-	<string name="menuUndoLabel">Annule</string>
+	<string name="menuUndoLabel">Annuler</string>
 	<string name="menuUndoShortcut">A</string>
-	<string name="menuRedoLabel">Recommence</string>
+	<string name="menuRedoLabel">Rétablir</string>
 	<string name="menuRedoShortcut">R</string>
 	<string name="menuSaveLoadLabel">Sauvegarder/Charger</string>
 	<string name="menuSaveLoadShortcut">S</string>
@@ -43,18 +43,18 @@ Interface graphique pour Gnu Go (v3.8). GNU Go est une intelligence artificielle
 	<string name="menuExitLabel">Quitter</string>
 	<string name="menuExitShortcut">Q</string>
 	<string name="menuToStartShortcut">1</string>
-	<string name="accessFailedAlertMessage">Impossible d\'accéder \'%s\'.</string>
+	<string name="accessFailedAlertMessage">Impossible d\'accéder à \'%s\'.</string>
 	<string name="sdCardName">Carte SD</string>
 	<string name="invalidFileNameAlertMessage">
 		Nom de fichier invalide \'%s\'.
 	</string>
 	<string name="fileAlreadyExistsMessage" formatted="false"><!-- overwriteButtonLabel? -->
-		Fichier \'%s\' existe déja. %s?
+		Le fichier \'%s\' existe déjà. %s ?
 	</string>
 	<string name="loadGameFailedAlertMessage" formatted="false">
 		Impossible de charger le fichier \'%s\'.
 	</string>
-	<string name="overwriteButtonLabel">Ecraser</string>
+	<string name="overwriteButtonLabel">Écraser</string>
 	<string name="gameSavedInFileMessage" formatted="false">
 		Partie sauvegardée dans le fichier \'%s\'.
 	</string>
@@ -69,7 +69,7 @@ Interface graphique pour Gnu Go (v3.8). GNU Go est une intelligence artificielle
 		Aucun fichier .sgf trouvé dans \'%s\'.
 	</string>
 	<string name="newGameDialogTitle">@string/menuNewEditGameLabel</string>
-	<string name="newGameDialogHumanPlaysLabelText">Le Joueur joue les</string>
+	<string name="newGameDialogHumanPlaysLabelText">Le joueur joue les</string>
 	<string name="newGameDialogBoardSizeLabel">Taille du plateau</string>
 	<string name="newGameDialogHandicapLabel">Handicap</string>
 	<string name="newGameDialogEngineLabel">Moteur</string>  <!-- Translation Provided by Claude -->
@@ -78,7 +78,7 @@ Interface graphique pour Gnu Go (v3.8). GNU Go est une intelligence artificielle
 	<string name="newGameDialogStrengthLabel">Force</string>
 	<string name="newGameDialogKomiLabel">Komi</string>
 	<string name="newGameDialogScoringLabel">Règles</string>
-	<string name="newGameDialogAIDelayLabel">Délais pour les coups de l\'IA (s)</string> <!-- Translation Provided by ChatGPT -->
+	<string name="newGameDialogAIDelayLabel">Délai avant les coups de l\'IA (s)</string> <!-- Translation Provided by ChatGPT -->
 	<string name="newGameAllowResignationLabel">Autoriser l\'abandon</string>  <!-- Translation Provided by ChatGPT -->
 	<string name="newGameDialogPachiThinkSecondsLabel">Temps de réflexion (s)</string>  <!-- Translation Provided by Claude -->
 	<string name="newGameDialogPachiResignThresholdLabel">Seuil d\'abandon</string>  <!-- Translation Provided by Claude -->
@@ -95,19 +95,19 @@ Interface graphique pour Gnu Go (v3.8). GNU Go est une intelligence artificielle
 	<string name="menuDisplaySettingsLabel">Paramètres d\'affichage</string>  <!-- Translation Provided by Claude -->
 	<string name="newGameDialogStartButtonText"><b>Nouvelle Partie</b></string>
 	<string name="newGameDialogApplytButtonText"><b>Modifier</b></string>
-	<string name="yourTurnText">A vous</string>
+	<string name="yourTurnText">À vous</string>
 	<string name="resignedText">abandon</string>
 	<string name="passedText">passe</string>
 	<string name="resignationMessageText">%1$s abandonne, %2$s gagne</string>  <!-- Translation Provided by Claude -->
 	<string name="stonesWithCapturesFormat">%1$d (%2$d)</string>  <!-- Translation Provided by Claude -->
 	<string name="noUndoHintText">Impossible d\'annuler</string>
-	<string name="noRedoHintText">Impossible de recommencer</string>
-	<string name="undoHintText">Glisser à gauche pour annuler le coup</string>
-	<string name="redoHintText">Glisser à droite pour recommencer le coup</string>
+	<string name="noRedoHintText">Impossible de rétablir</string>
+	<string name="undoHintText">Astuce : balayez le panneau des scores vers la gauche pour annuler</string>
+	<string name="redoHintText">Astuce : balayez le panneau des scores vers la droite pour rétablir</string>
 	<!-- passedDialogMessageText: '%s %s.' eg. 'Black passes.'-->
 	<string name="passedDialogMessageText" formatted="false">%s %s.</string>
 	<string name="waitProgressLastMoveMessage">
-		En attende du dernier coup…
+		En attente du dernier coup…
 	</string>
 	<string name="waitProgressFinalScoreMessage">
 		Calcul des territoires…
@@ -116,11 +116,12 @@ Interface graphique pour Gnu Go (v3.8). GNU Go est une intelligence artificielle
 	<string name="RefreshedByAuthorText">Maintenu par</string><!-- Translation Provided by ChatGPT -->
 	<string name="oldProjectHomepageText">Page du projet original</string><!-- Translation Provided by ChatGPT -->
 	<string name="currentProjectHomepageText">Page du projet actuel</string><!-- Translation Provided by ChatGPT -->
-	<string name="goRulesText">Régle du Jeu</string>
+	<string name="goRulesText">Règles du jeu</string>
 	<string name="goRulesUrl" formatted="false">
 		http://fr.wikipedia.org/wiki/Jeu_de_go#Abr.C3.A9g.C3.A9_des_r.C3.A8gles_du_jeu
 	</string>
 	<string name="gnuGoHomepageText">Projet GNU Go</string>
+	<string name="pachiHomepageText">Projet Pachi</string>
 	<string name="translateHomepageText">Aidez à traduire cette application</string> <!-- Translation Provided by Claude -->
 
 	<string name="newGameDialogHumanPlaysBlackListWievItem">
@@ -185,6 +186,6 @@ Interface graphique pour Gnu Go (v3.8). GNU Go est une intelligence artificielle
 	</string>
 	<string name="chooseVariationText">Choisir la variation</string>
 	<string name="menuToStartLabel">Aller au premier coup</string>
-	<string name="goProblemFileInfo">Exercise de Go</string>
+	<string name="goProblemFileInfo">Exercice de go</string>
     <string name="menuShareGameLabel">Partager la partie</string>
 </resources>

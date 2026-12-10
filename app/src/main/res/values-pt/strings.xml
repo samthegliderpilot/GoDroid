@@ -103,8 +103,8 @@ GNU Go é um programa de IA que joga Go entre os níveis 8 e 12 kyu de força.
 	<string name="stonesWithCapturesFormat">%1$d (%2$d)</string>  <!-- Translation Provided by Claude -->
 	<string name="noUndoHintText">Não é possível desfazer</string>
 	<string name="noRedoHintText">Não é possível refazer</string>
-	<string name="undoHintText">Arraste para esquerda aqui para desfazer</string>
-	<string name="redoHintText">Arraste para direita aqui para desfazer</string>
+	<string name="undoHintText">Dica: deslize para a esquerda no painel de pontuação para desfazer</string>
+	<string name="redoHintText">Dica: deslize para a direita no painel de pontuação para refazer</string>
 	<!-- passedDialogMessageText: '%s %s.' eg. 'Black passes.'-->
 	<string name="passedDialogMessageText" formatted="false">%s %s.</string>
 	<string name="waitProgressLastMoveMessage">
@@ -122,6 +122,7 @@ GNU Go é um programa de IA que joga Go entre os níveis 8 e 12 kyu de força.
 		http://go.alamino.net/aprendajogargo/regras-basicas
 	</string>
 	<string name="gnuGoHomepageText">Homepage do GNU Go</string>
+	<string name="pachiHomepageText">Homepage do Pachi</string>
 	<string name="translateHomepageText">Ajude a traduzir este aplicativo</string> <!-- Translation Provided by Claude -->
 
 	<string name="newGameDialogHumanPlaysBlackListWievItem">

@@ -22,13 +22,16 @@
 	<string name="gnugoProjectUrl">
 		http://www.gnu.org/software/gnugo/
 	</string>
+	<string name="pachiProjectUrl">
+		https://github.com/pasky/pachi
+	</string>
 	<string name="translateProjectUrl">
 		https://samthegliderpilot.github.io/GoDroid/translate.html
 	</string>
 	<string name="authorName">Andreas Grothe</string>
-	<string name="authorMailUrl">mailto:a@b.com</string>
+	<string name="authorUrl">https://sourceforge.net/projects/godroid/</string>
 	<string name="refresherName">Sam Gilbert</string>
-	<string name="refresherUrl">mailto:c@d.com</string>
+	<string name="refresherUrl">https://github.com/samthegliderpilot</string>
 	<string name="infoDialogText" formatted="false"><![CDATA[
 		<html>
 		<head>
@@ -51,6 +54,9 @@
 			</p>
 			<p>
 				%s<br/>
+				<a href="%s">%s</a>
+			</p>
+			<p>
 				<a href="%s">%s</a>
 			</p>
 			<p>

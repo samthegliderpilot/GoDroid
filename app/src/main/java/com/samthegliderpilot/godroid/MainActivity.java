@@ -575,8 +575,11 @@ void onDestroy ()
 }
 
 	private void animatePulse(View view) {
-		ObjectAnimator scaleX = ObjectAnimator.ofFloat(view, "scaleX", 1f, 1.5f, 1f);
-		ObjectAnimator scaleY = ObjectAnimator.ofFloat(view, "scaleY", 1f, 1.5f, 1f);
+		// Peak size is kept small enough that the grown button stays on screen:
+		// at 1.25x it extends about 4dp past its resting edges, which is the
+		// margin it has in main.xml (at 1.5x it was cut off by the screen edge).
+		ObjectAnimator scaleX = ObjectAnimator.ofFloat(view, "scaleX", 1f, 1.25f, 1f);
+		ObjectAnimator scaleY = ObjectAnimator.ofFloat(view, "scaleY", 1f, 1.25f, 1f);
 
 		// Set repeat count individually
 		scaleX.setRepeatCount(10);  // Number of *extra* repetitions
@@ -1461,7 +1464,7 @@ void showInfo ()
 			appInfo._appName,                            // %s 1
 			appInfo._appVersion,                         // %s 2
 			resources.getString(R.string.BYauthorText),  // %s 3
-			resources.getString(R.string.authorMailUrl), // %s 4
+			resources.getString(R.string.authorUrl),     // %s 4
 			resources.getString(R.string.authorName),    // %s 5
 			resources.getString(R.string.RefreshedByAuthorText), // %s 6
 			resources.getString(R.string.refresherUrl),  // %s 7
@@ -1474,8 +1477,10 @@ void showInfo ()
 			resources.getString(R.string.oldProjectHomepageText), // %s 14
 			resources.getString(R.string.gnugoProjectUrl), // %s 15
 			resources.getString(R.string.gnuGoHomepageText), // %s 16
-			resources.getString(R.string.translateProjectUrl), // %s 17
-			resources.getString(R.string.translateHomepageText) // %s 18
+			resources.getString(R.string.pachiProjectUrl), // %s 17
+			resources.getString(R.string.pachiHomepageText), // %s 18
+			resources.getString(R.string.translateProjectUrl), // %s 19
+			resources.getString(R.string.translateHomepageText) // %s 20
 			),
 				"text/html", "utf-8", null);
 

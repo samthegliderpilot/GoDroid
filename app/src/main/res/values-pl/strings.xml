@@ -102,8 +102,8 @@ GNU Go jest prgogamem do gry w Go na poziomie około 8 do 12 kyu.
 	<string name="stonesWithCapturesFormat">%1$d (%2$d)</string>  <!-- Translation Provided by Claude -->
 	<string name="noUndoHintText">Cofnięcie niemożliwe</string>
 	<string name="noRedoHintText">Ponowienie niemożliwe</string>
-	<string name="undoHintText">Przesuń palcem w lewo by cofnąć ruch</string>
-	<string name="redoHintText">Przesuń palcem w prawo by ponowić ruch</string>
+	<string name="undoHintText">Wskazówka: przesuń w lewo po panelu wyniku, aby cofnąć ruch</string>
+	<string name="redoHintText">Wskazówka: przesuń w prawo po panelu wyniku, aby ponowić ruch</string>
 	<!-- passedDialogMessageText: '%s %s.' eg. 'Black passes.'-->
 	<string name="passedDialogMessageText" formatted="false">%s %s.</string>
 	<string name="waitProgressLastMoveMessage">
@@ -121,6 +121,7 @@ GNU Go jest prgogamem do gry w Go na poziomie około 8 do 12 kyu.
 		http://go.art.pl/kurs
 	</string>
 	<string name="gnuGoHomepageText">Strona GNU Go</string>
+	<string name="pachiHomepageText">Strona Pachi</string>
 	<string name="translateHomepageText">Pomóż przetłumaczyć tę aplikację</string> <!-- Translation Provided by Claude -->
 
 	<string name="newGameDialogHumanPlaysBlackListWievItem">

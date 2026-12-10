@@ -25,6 +25,12 @@ class BoardGestureListener(
 
     companion object {
         private const val HINT_DISPLAY_TIME_MILLIS = 2 * 60 * 1000
+
+        // lastX/lastY while no intersection is picked: so far off the board that
+        // any touch, plus any slop, counts as a new one. A position just outside
+        // the grid is not enough - once the touch slop is added to it, it reaches
+        // back into the top-left cell and swallows taps there on small cells.
+        private const val NO_POSITION = -1.0e9f
     }
 
     private var lastHintDisplayTime: Long = 0
@@ -61,8 +67,8 @@ class BoardGestureListener(
     fun reset(cellWidth: Float) {
         cellWidthDiv2 = cellWidth / 2
         cellWidthDiv3 = max(cellWidth / 3f, touchSlop.toFloat())
-        lastX = -cellWidth - 1
-        lastY = -cellWidth - 1
+        lastX = NO_POSITION
+        lastY = NO_POSITION
         lastPoint = null
         _stonePositionChanged = false
     }

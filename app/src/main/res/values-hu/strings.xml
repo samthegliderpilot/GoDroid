@@ -102,8 +102,8 @@ GNU go (v3.8) felhasználói felület. A GNU Go egy 8-12 kyu erejű AI motor.
 	<string name="stonesWithCapturesFormat">%1$d (%2$d)</string>  <!-- Translation Provided by Claude -->
 	<string name="noUndoHintText">Visszalépés nem lehetséges</string>
 	<string name="noRedoHintText">Előrelépés nem lehetséges</string>
-	<string name="undoHintText">Itt balra húzva visszalép</string>
-	<string name="redoHintText">Itt jobbra húzva előrelép</string>
+	<string name="undoHintText">Tipp: visszalépéshez húzza balra a pontszámpanelt</string>
+	<string name="redoHintText">Tipp: előrelépéshez húzza jobbra a pontszámpanelt</string>
 	<!-- passedDialogMessageText: '%s %s.' eg. 'Black passes.'-->
 	<string name="passedDialogMessageText" formatted="false">%s %s.</string>
 	<string name="waitProgressLastMoveMessage">
@@ -121,6 +121,7 @@ GNU go (v3.8) felhasználói felület. A GNU Go egy 8-12 kyu erejű AI motor.
 		http://hu.wikipedia.org/wiki/Go#J.C3.A1t.C3.A9kszab.C3.A1lyok
 	</string>
 	<string name="gnuGoHomepageText">GNU Go honlap</string>
+	<string name="pachiHomepageText">Pachi honlap</string>
 	<string name="translateHomepageText">Segíts lefordítani ezt az alkalmazást</string> <!-- Translation Provided by Claude -->
 
 	<string name="newGameDialogHumanPlaysBlackListWievItem">

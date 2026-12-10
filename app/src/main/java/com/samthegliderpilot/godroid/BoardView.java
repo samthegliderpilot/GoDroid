@@ -126,8 +126,14 @@ Bitmap
 private
 PathShape _gridShape, _markersShape;
 
-private
-float [] _textPosUpper, _textPosLower;
+// Breathing room above and below the grid - see BoardGeometry.layoutBoard.
+private static final float _BOARD_TOP_GAP_DP = 4f,
+	_BOARD_BOTTOM_GAP_DP = 2f;
+
+// Coordinate label geometry, as fractions of one grid cell - see drawCoordinates.
+private static final float _COORDINATE_TEXT_FRACTION = 0.42f,
+	_COORDINATE_NUMBER_INSET_FRACTION = 0.25f,
+	_COORDINATE_LETTER_INSET_FRACTION = 0.16f;
 
 final
 LegalMoves _legalMoves = new LegalMoves ();
@@ -320,29 +326,23 @@ void initBoard (
 	_boardSize = pSize;
 	final int boardW = _boardWidth, boardH = _boardHeight,
 		fullBoardWidth = boardW > boardH ? boardH : boardW;
-	final boolean isLandscape = boardW > boardH;
 	final float fullCellWidth = (float)fullBoardWidth / pSize;
 	final boolean paddingActive = EdgeTapMath.isPaddingActive (_edgeTapPaddingMode,
 		fullCellWidth, getResources ().getDisplayMetrics ().density,
 		EdgeTapMath.AUTO_EDGE_PADDING_THRESHOLD_DP);
-	// Shrink the whole board by one original row-length and add that margin
-	// only on the left/right (the sides that are actually hard to reach on a
-	// thin phone in a case) -- rather than widening touch tolerance, which
-	// was barely noticeable. The vertical offset keeps the original unshrunk
-	// formula, so the freed vertical space just falls wherever it already
-	// was blank instead of pushing the top/bottom edges in too.
+	// Edge tap padding asks for half an original cell of room on the left and
+	// right (the sides that are actually hard to reach on a thin phone in a
+	// case) -- rather than widening touch tolerance, which was barely
+	// noticeable. BoardGeometry.layoutBoard decides what that costs in size.
 	final int margin = paddingActive ? (int)(fullCellWidth / 2) : 0;
-	final int realBoardWidth = _drawnBoardWidth = fullBoardWidth - margin * 2;
-	if (isLandscape)
-	{
-		_yBoardOffset = 0;
-		_xBoardOffset = (boardW - boardH) / 2 + margin;
-	}
-	else
-	{
-		_yBoardOffset = (boardH - boardW) / 2;
-		_xBoardOffset = margin;
-	}
+	final float density = getResources ().getDisplayMetrics ().density;
+	final BoardGeometry.BoardLayout layout = BoardGeometry.layoutBoard (
+		boardW, boardH, margin,
+		Math.round (_BOARD_TOP_GAP_DP * density),
+		Math.round (_BOARD_BOTTOM_GAP_DP * density));
+	final int realBoardWidth = _drawnBoardWidth = layout.getGridSize ();
+	_xBoardOffset = layout.getXOffset ();
+	_yBoardOffset = layout.getYOffset ();
 	final float shapeFactor =  _SHAPE_FACTOR,
 		boardWidth = realBoardWidth * shapeFactor,
 		cellWidth = boardWidth / pSize,
@@ -393,21 +393,6 @@ void initBoard (
 	}
 	shape = _markersShape = new PathShape (path, boardWidth, boardWidth);
 	shape.resize (realBoardWidth, realBoardWidth);
-
-	final int numPosEntries = pSize * 2;
-	final float[] textPosUpper = _textPosUpper = new float [numPosEntries],
-		textPosLower = _textPosLower = new float [numPosEntries];
-	final float realCellWidhtDIV4 = realCellWidthDIV2 / 2,
-		upperPosY = realCellWidthDIV2 -3, lowerPosY = realBoardWidth -3;
-	for (int idx=0, posIdx=0; idx < pSize; idx++, posIdx+=2)
-	{
-		final float pos = realCellWidthDIV2 + realCellWidhtDIV4
-			+ idx * realCellWidth;
-		textPosUpper [posIdx] = textPosLower [posIdx] = pos;
-		final int yIdx = posIdx +1;
-		textPosUpper [yIdx] = upperPosY;
-		textPosLower [yIdx] = lowerPosY;
-	}
 
 	final Bitmap.Config bitmapConfig = _bitmapConfig;
 	Bitmap bitmap = _blackStoneBitmap = Bitmap.createBitmap (
@@ -509,6 +494,43 @@ void initBoard (
 	shape.draw (canvas, paint);
 }
 
+// Labels sit in the half-cell margin outside the grid on all four sides, each
+// one centered on the line it names. All four sides are complete: the text is
+// small enough, and pulled far enough into the margin, that the two labels
+// meeting in a corner do not collide.
+private
+void drawCoordinates (
+	final Canvas pCanvas,
+	final Paint pPaint,
+	final int pSize,
+	final float pCellWidth
+	)
+{
+	pPaint.setTextAlign (Paint.Align.CENTER);
+	pPaint.setTextSize (pCellWidth * _COORDINATE_TEXT_FRACTION);
+	// Vertical centering: drawText positions the baseline, so shift it down by
+	// half the height of a capital/digit.
+	final Rect glyphBounds = new Rect ();
+	pPaint.getTextBounds ("H", 0, 1, glyphBounds);
+	final float baselineShift = -glyphBounds.exactCenterY (),
+		// _drawnBoardWidth is the grid's actual on-screen size, which shrinks
+		// when edge tap padding is active - unlike this View's full dimensions.
+		numberInset = pCellWidth * _COORDINATE_NUMBER_INSET_FRACTION,
+		letterInset = pCellWidth * _COORDINATE_LETTER_INSET_FRACTION,
+		farNumberX = _drawnBoardWidth - numberInset,
+		farLetterY = _drawnBoardWidth - letterInset;
+	final char [] letters = Gtp._POSITION_LETTERS_CHARS;
+	for (int idx=0; idx < pSize; idx++)
+	{
+		final float line = pCellWidth / 2 + idx * pCellWidth;
+		final String number = String.valueOf (pSize - idx);
+		pCanvas.drawText (number, numberInset, line + baselineShift, pPaint);
+		pCanvas.drawText (number, farNumberX, line + baselineShift, pPaint);
+		pCanvas.drawText (letters, idx, 1, line, letterInset + baselineShift, pPaint);
+		pCanvas.drawText (letters, idx, 1, line, farLetterY + baselineShift, pPaint);
+	}
+}
+
 void drawBoard (
 	final List <Point> pBlackStones,
 	final List <Point> pWhiteStones,
@@ -583,41 +605,7 @@ void drawBoard (
 
 	if (_showCoordinates)
 	{
-		paint.setTextAlign (Paint.Align.CENTER);
-		paint.setTextSize (realCellWidthDIV2 - 2);
-		final int sizeMin1 = size -1;
-		final float realCellWidhtDIV4 = realCellWidthDIV2 / 2,
-			textYOffset = realCellWidthDIV2 + realCellWidhtDIV4,
-			// _drawnBoardWidth is the grid's actual on-screen size, which shrinks when
-			// edge tap padding is active - unlike boardWidth/boardHeight here, which are
-			// this View's fixed full pixel dimensions and don't track that margin, so
-			// using them left the right-edge coordinate numbers behind where the grid
-			// actually ends.
-			textXPos = _drawnBoardWidth - realCellWidhtDIV4;
-		for (int idx=0; idx < size; idx++)
-		{
-			final float pos = textYOffset + idx * realCellWidth;
-			final String numberText = String.valueOf (size - idx);
-			canvas.drawText (numberText, realCellWidhtDIV4, pos, paint);
-			if (idx < sizeMin1)
-			{
-				canvas.drawText (numberText, textXPos, pos, paint);
-			}
-		}
-		final char [] lettersText = Gtp._POSITION_LETTERS_CHARS;
-		// Replace drawPosText for _textPosUpper
-		for (int i = 0; i < sizeMin1; i++) {
-			float x = _textPosUpper[i * 2];
-			float y = _textPosUpper[i * 2 + 1];
-			canvas.drawText(lettersText, i, 1, x, y, paint);
-		}
-
-	// Replace drawPosText for _textPosLower
-		for (int i = 0; i < size; i++) {
-			float x = _textPosLower[i * 2];
-			float y = _textPosLower[i * 2 + 1];
-			canvas.drawText(lettersText, i, 1, x, y, paint);
-		}
+		drawCoordinates (canvas, paint, size, realCellWidth);
 	}
 	canvas.translate (-xBoardOffset, -yBoardOffset);
 	if (isZoom)

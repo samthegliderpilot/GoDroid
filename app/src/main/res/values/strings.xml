@@ -100,8 +100,8 @@ GNU Go is an AI engine that plays Go at about 8 to 12 kyu strength.
 	<string name="passedText">passes</string>
 	<string name="noUndoHintText">Undo not possible</string>
 	<string name="noRedoHintText">Redo not possible</string>
-	<string name="undoHintText">Left fling here to undo</string>
-	<string name="redoHintText">Right fling here to redo</string>
+	<string name="undoHintText">Tip: swipe left on the score panel to undo</string>
+	<string name="redoHintText">Tip: swipe right on the score panel to redo</string>
 	<!-- passedDialogMessageText: '%s %s.' eg. 'Black passes.'-->
 	<string name="passedDialogMessageText" formatted="false">%s %s.</string>
 	<string name="waitProgressLastMoveMessage">
@@ -119,6 +119,7 @@ GNU Go is an AI engine that plays Go at about 8 to 12 kyu strength.
 	<string name="oldProjectHomepageText">Original Project Homepage</string>
 	<string name="currentProjectHomepageText">Current Project Homepage</string>
 	<string name="gnuGoHomepageText">GNU Go homepage</string>
+	<string name="pachiHomepageText">Pachi homepage</string>
 	<string name="translateHomepageText">Help translate this app</string>
 
 	<string name="newGameDialogBoardSizeListWievItemSize9">9 × 9</string>

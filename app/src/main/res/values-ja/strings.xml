@@ -89,8 +89,8 @@ GNU Go は、およそ8〜12級の強さで碁を打つAIです。
     <string name="stonesWithCapturesFormat">%1$d（%2$d）</string>  <!-- Translation Provided by Claude -->
     <string name="noUndoHintText">取り消し不可</string>
     <string name="noRedoHintText">やり直し不可</string>
-    <string name="undoHintText">左にスワイプして取り消し</string>
-    <string name="redoHintText">右にスワイプしてやり直し</string>
+    <string name="undoHintText">ヒント：スコアパネルを左にスワイプすると取り消せます</string>
+    <string name="redoHintText">ヒント：スコアパネルを右にスワイプするとやり直せます</string>
     <string name="passedDialogMessageText" formatted="false">%s %s。</string>
     <string name="waitProgressLastMoveMessage">最後の手の処理を待っています…</string>
     <string name="waitProgressFinalScoreMessage">地の計算中…</string>
@@ -101,6 +101,7 @@ GNU Go は、およそ8〜12級の強さで碁を打つAIです。
     <string name="goRulesText">碁のルール</string>
     <string name="goRulesUrl" formatted="false">http://ja.wikipedia.org/wiki/囲碁</string>
     <string name="gnuGoHomepageText">GNU Go ホームページ</string>
+    <string name="pachiHomepageText">Pachi ホームページ</string>
     <string name="translateHomepageText">このアプリの翻訳にご協力ください</string> <!-- Translation Provided by Claude -->
 
     <string name="newGameDialogBoardSizeListWievItemSize9">9 × 9</string>

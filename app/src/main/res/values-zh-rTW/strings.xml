@@ -89,8 +89,8 @@ GNU Go 是 壹個AI 引擎將展示6-8個難度級別。
     <string name="stonesWithCapturesFormat">%1$d（%2$d）</string>  <!-- Translation Provided by Claude -->
     <string name="noUndoHintText">不能撤消</string>
     <string name="noRedoHintText">不能恢複</string>
-    <string name="undoHintText">這裏向左滑動撤消</string>
-    <string name="redoHintText">這裏向右滑動恢複</string>
+    <string name="undoHintText">提示：在比分面板上向左滑動可復原</string>
+    <string name="redoHintText">提示：在比分面板上向右滑動可重做</string>
     <string name="passedDialogMessageText" formatted="false">%s %s.</string>
     <string name="waitProgressLastMoveMessage">等待最後壹步完成 …</string>
     <string name="waitProgressFinalScoreMessage">計算實地 …</string>
@@ -100,6 +100,7 @@ GNU Go 是 壹個AI 引擎將展示6-8個難度級別。
     <string name="currentProjectHomepageText">專案目前主頁</string><!-- Translation Provided by ChatGPT -->
     <string name="goRulesText">規則</string>
     <string name="gnuGoHomepageText">GNU圍棋主頁</string>
+    <string name="pachiHomepageText">Pachi主頁</string>
     <string name="translateHomepageText">協助翻譯此應用程式</string> <!-- Translation Provided by Claude -->
     <string name="newGameDialogHumanPlaysBlackListWievItem"><b>黑棋</b> (電腦 白棋)</string>
     <string name="newGameDialogHumanPlaysWhiteListWievItem"><b>白棋</b> (電腦 黑棋)</string>

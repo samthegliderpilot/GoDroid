@@ -103,8 +103,8 @@ GNU Go è un software libero che gioca a Go ad un livello da 8 a circa 12 kyu.
 	<string name="stonesWithCapturesFormat">%1$d (%2$d)</string>  <!-- Translation Provided by Claude -->
 	<string name="noUndoHintText">Impossibile annullare</string>
 	<string name="noRedoHintText">Impossibile ripetere</string>
-	<string name="undoHintText">Scorri qui verso destra per annullare</string>
-	<string name="redoHintText">Scorri qui verso sinistra per ripetere</string>
+	<string name="undoHintText">Suggerimento: scorri a sinistra sul pannello del punteggio per annullare</string>
+	<string name="redoHintText">Suggerimento: scorri a destra sul pannello del punteggio per ripetere</string>
 	<!-- passedDialogMessageText: '%s %s.' eg. 'Black passes.'-->
 	<string name="passedDialogMessageText" formatted="false">%s %s.</string>
 	<string name="waitProgressLastMoveMessage">
@@ -122,6 +122,7 @@ GNU Go è un software libero che gioca a Go ad un livello da 8 a circa 12 kyu.
 		http://it.wikipedia.org/wiki/Go_(gioco)#Regole_di_base
 	</string>
 	<string name="gnuGoHomepageText">Homepage GNU Go</string>
+	<string name="pachiHomepageText">Homepage Pachi</string>
 	<string name="translateHomepageText">Aiuta a tradurre questa app</string> <!-- Translation Provided by Claude -->
 
 	<string name="newGameDialogHumanPlaysBlackListWievItem">
